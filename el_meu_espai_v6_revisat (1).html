@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El meu espai · V6</title>
+<style>
+:root{--ink:#253044;--muted:#657184;--paper:#f4f6f8;--white:#fff;--line:#dfe5eb;--blue:#315f91;--bluep:#eaf1f8;--green:#286b4d;--greenp:#eaf5ee;--amber:#8b641f;--amberp:#fbf3e5;--red:#963f3f;--redp:#faeded;--shadow:0 8px 24px #1d293910}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:12px;padding:13px 17px;background:var(--blue);color:#fff;font-weight:650}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d6a94d;outline-offset:3px}button.secondary{background:#edf1f5;color:var(--ink);border-color:var(--line)}button.light{background:#fff;color:var(--blue);border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px max(18px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{letter-spacing:.06em}header .nav{display:flex;gap:8px;flex-wrap:wrap}header button{padding:9px 13px;font-size:.9rem}
+main{max-width:1120px;margin:28px auto;padding:0 18px 64px}.eyebrow{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:750}.hero{background:linear-gradient(120deg,#fff,#edf3f8);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,36px);margin-bottom:22px}.hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:.25em 0}.hero p{color:var(--muted);max-width:700px}.datebox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}.datebox input{max-width:360px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}.tile,.panel,.activity-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.tile{min-height:158px;text-align:left;color:var(--ink);padding:21px;display:flex;flex-direction:column;gap:8px}.tile:hover,.activity-card:hover{border-color:#9bb3ca;transform:translateY(-1px)}.symbol{font-size:1.45rem;color:var(--blue);font-weight:750}.tile h2{font-size:1.08rem;letter-spacing:.035em;margin:0}.tile p{color:var(--muted);font-size:.93rem;margin:0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0}.section-head h1{font-size:clamp(1.5rem,4vw,2.1rem);margin:0}.crumb{font-size:.9rem;color:var(--muted);margin-bottom:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.activity-card{width:100%;text-align:left;color:var(--ink);padding:20px;min-height:122px}.activity-card b{display:block;margin-bottom:7px;letter-spacing:.025em}.activity-card span{color:var(--muted);font-size:.92rem;font-weight:400}.panel{padding:clamp(20px,4vw,34px);margin:20px 0}.panel h2{margin-top:0}.story{white-space:pre-line;font-size:1.08rem;line-height:1.85;background:#fbfcfd;border-left:4px solid #b5c9dc;border-radius:10px;padding:22px}.story-actions,.controls,.tools,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.story-actions{margin-top:22px}.audio-status{min-height:1.5em;color:var(--muted);font-size:.92rem;margin-top:10px}
+.question{font-size:1.25rem;font-weight:720;line-height:1.5;margin:12px 0 26px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 24px}.options button{min-height:66px;text-align:left;background:#f0f3f7;color:var(--ink);border-color:var(--line);line-height:1.4}.options button:hover{background:var(--bluep);border-color:#a8bdd2}.answerrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.answerrow input{flex:1;min-width:190px}input,textarea,select{width:100%;max-width:580px;padding:12px 13px;border:1px solid #cbd3dd;border-radius:10px;background:#fff;color:var(--ink)}textarea{min-height:115px;resize:vertical}
+.tag{display:inline-block;background:#edf0f4;color:#4e5b6c;border-radius:99px;padding:5px 10px;font-size:.8rem;font-weight:700}.muted{color:var(--muted)}.small{font-size:.9rem}.level-note{font-size:.91rem;color:var(--muted);margin:0 0 16px}.feedback{border-radius:12px;padding:16px 18px;margin:22px 0;line-height:1.5}.good{background:var(--greenp);color:var(--green)}.retry{background:var(--redp);color:var(--red)}.neutral{background:#edf2f7;color:#39485b}.hint{background:var(--amberp);color:#674d1c;padding:16px 18px;border-radius:12px;margin:20px 0}.tools{border-top:1px solid var(--line);padding-top:20px;margin-top:24px}.controls{border-top:1px solid var(--line);padding-top:20px;margin-top:24px;justify-content:space-between}.footer-note{border-top:1px solid var(--line);padding-top:16px;margin-top:26px;color:var(--muted);font-size:.88rem}
+.word-bank,.sentence-zone{display:flex;flex-wrap:wrap;gap:10px;min-height:76px;padding:15px;border:2px dashed #cbd5df;border-radius:13px;margin:12px 0 22px;background:#fafbfd}.word-chip{background:#eaf1f8;color:var(--ink);border:1px solid #c9d8e6;padding:11px 15px;min-height:48px;cursor:grab}.word-chip:active{cursor:grabbing}.drop-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:var(--muted)}
+.adminnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.adminnav button{font-size:.88rem}.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{background:#f3f6f9;border-radius:12px;padding:15px}.stat strong{display:block;font-size:1.55rem}.admin-list{padding-left:20px}.admin-list li{margin:8px 0}.review{padding:16px 0;border-top:1px solid var(--line)}.reviewgrid{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(140px,.8fr) minmax(180px,1fr) auto;gap:10px;align-items:center}.reviewgrid>*{max-width:none}.checkline{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.checkline input{width:auto;margin-top:5px}
+@media(max-width:650px){header{padding:10px 14px}main{margin:18px auto}.options{grid-template-columns:1fr}.tile{min-height:130px}.controls button,.story-actions button{flex:1 1 140px}.reviewgrid{grid-template-columns:1fr}.question{font-size:1.12rem}}
+
+/* V6 · identitat visual càlida, adulta i accessible */
+:root{
+ --ink:#28343a;--muted:#667477;--paper:#f5f4ef;--white:#fffdfa;--line:#e4e3dc;
+ --blue:#557b82;--bluep:#edf3f1;--green:#557765;--greenp:#edf3ed;
+ --amber:#98784c;--amberp:#f6f0e5;--red:#985d57;--redp:#f7eeeb;
+ --shadow:0 10px 28px rgba(48,61,57,.07);
+}
+body{background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.005em}
+header{background:rgba(255,253,250,.96);border-bottom-color:#e4e3dc;box-shadow:0 3px 14px rgba(48,61,57,.035);backdrop-filter:blur(8px)}
+header strong{letter-spacing:.09em;font-size:.95rem}
+header button{border-radius:999px}
+main{max-width:1160px}
+.hero{background:linear-gradient(125deg,#fffdfa 0%,#edf2ed 58%,#e8eef0 100%);border:1px solid #e1e5df;border-radius:26px;box-shadow:var(--shadow);padding:clamp(26px,4.5vw,44px)}
+.hero h1{font-weight:760;letter-spacing:-.045em;color:#293a3c}
+.hero p{font-size:1.04rem;line-height:1.7}
+.eyebrow{letter-spacing:.13em;color:#718080}
+.tile,.panel,.activity-card{background:var(--white);border-color:#e5e3dc;box-shadow:var(--shadow);border-radius:20px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.tile{position:relative;overflow:hidden;padding:23px;min-height:174px}
+.tile:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--room-accent,#9bb4a8)}
+.tile:nth-child(1){--room-accent:#78968a;background:linear-gradient(150deg,#fffdfa,#f0f4ef)}
+.tile:nth-child(2){--room-accent:#b78370;background:linear-gradient(150deg,#fffdfa,#f7efeb)}
+.tile:nth-child(3){--room-accent:#8198a4;background:linear-gradient(150deg,#fffdfa,#eef2f4)}
+.tile:nth-child(4){--room-accent:#b19a6c;background:linear-gradient(150deg,#fffdfa,#f5f1e8)}
+.tile:nth-child(5){--room-accent:#8b8ba8;background:linear-gradient(150deg,#fffdfa,#f0eff5)}
+.tile:hover,.activity-card:hover{border-color:#b4c5bd;transform:translateY(-2px);box-shadow:0 14px 30px rgba(48,61,57,.10)}
+.symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#edf2ed;color:#54796d;font-size:1.35rem}
+.tile:nth-child(2) .symbol{background:#f4e9e4;color:#a66e5c}
+.tile:nth-child(3) .symbol{background:#eaf0f3;color:#668491}
+.tile:nth-child(4) .symbol{background:#f3eee2;color:#987c4d}
+.tile:nth-child(5) .symbol{background:#efedf5;color:#777596}
+.tile h2{font-size:1.04rem;letter-spacing:.055em}
+.tile p,.activity-card span{line-height:1.55}
+.section-head{margin:24px 0 18px}
+.section-head h1{letter-spacing:-.035em;color:#34484a}
+.crumb{letter-spacing:.035em}
+.activity-card{min-height:132px;padding:21px;border-radius:17px}
+.activity-card b{letter-spacing:.045em;color:#394e4d}
+.activity-card:before{content:"";display:block;width:34px;height:3px;border-radius:3px;background:#9bb4a8;margin-bottom:12px}
+.panel{padding:clamp(22px,4vw,36px);border-radius:22px}
+.story{background:#f8f8f3;border-left-color:#8ba89b;line-height:1.9;border-radius:4px 14px 14px 4px}
+button{border-radius:13px;background:#587d79;box-shadow:0 2px 0 rgba(31,53,49,.06);transition:background .15s ease,transform .15s ease}
+button:hover{filter:brightness(.98)}
+button.secondary{background:#edf0eb;color:#405452;border-color:#e0e4dd;box-shadow:none}
+button.light{color:#557b82}
+.options button{background:#f3f4ef;border-color:#e4e5dd;border-radius:14px;min-height:70px}
+.options button:hover{background:#eaf1ec;border-color:#a9beb2}
+input,textarea,select{border-color:#d6dcd5;border-radius:12px;background:#fffefa}
+input:focus,textarea:focus,select:focus{border-color:#8ba89b}
+.tag{background:#edf1eb;color:#53645d;letter-spacing:.025em}
+.feedback,.hint{border-radius:14px}
+.word-bank,.sentence-zone{background:#f8f8f3;border-color:#b9c9bf;border-radius:15px}
+.word-chip{background:#e8f0ea;border-color:#c8d8cd;color:#344b43;border-radius:12px}
+.controls,.tools{border-color:#e7e5de}
+.stat{background:#f1f3ed}
+@media(max-width:650px){.hero{border-radius:20px}.tile{min-height:145px}}
+
+.text-button{display:inline;padding:0;border:0;background:transparent;color:#557b82;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.session-actions{margin:.5rem 0 1rem}
+.classify-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.classify-column{min-height:190px;padding:18px;border:2px dashed #b9c9bf;border-radius:16px;background:#f8f8f3}.classify-column h2{font-size:1rem;margin:0 0 14px;color:#405452}.placed-chip{padding:10px 12px;margin:8px 0;background:#e8f0ea;border:1px solid #c8d8cd;border-radius:11px;font-weight:650}.selected-chip{outline:3px solid #d6a94d;outline-offset:2px}@media(max-width:650px){.classify-board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><strong>EL MEU ESPAI <span style="font-size:.75rem;color:#6b7788">V6</span></strong><div class="nav"><button class="secondary" onclick="home()">Inici</button><button class="secondary" onclick="openEducator()">Mode educador</button></div></header>
+<main id="app"></main>
+<script>
+"use strict";
+const story=`La Laia participa en un grup de teatre musical. Cada setmana es troba amb els seus companys per preparar una actuació.
+
+Avui és dijous i tenen assaig a les 6:00 de la tarda. La Laia surt de casa una mica abans perquè no vol arribar tard.
+
+Quan arriba al teatre, saluda els companys i deixa la seva bossa al vestidor. Avui han de practicar una cançó que interpretaran dissabte.
+
+La directora explica que l'actuació començarà a les 7:00 del vespre i que han de tenir preparat el vestuari abans de les 6:30 de la tarda.
+
+La Laia està contenta, però també una mica nerviosa. Li fa il·lusió cantar davant del públic. Abans de començar, repassa la lletra de la cançó una vegada més.
+
+Quan acaba l'assaig, tots estan satisfets. Ara ja només queda esperar dissabte!`;
+
+const rooms=[
+{id:"llegir",name:"LLEGIR",symbol:"▤",desc:"Històries, textos i informació"},
+{id:"escriure",name:"ESCRIURE",symbol:"✎",desc:"Frases, missatges i idees"},
+{id:"nombres",name:"NOMBRES",symbol:"＋",desc:"Hores, diners i càlculs"},
+{id:"dia",name:"EL DIA A DIA",symbol:"▦",desc:"Organitzar-nos i prendre decisions"},
+{id:"jugar",name:"JUGAR I DESCOBRIR",symbol:"◇",desc:"Jocs per explorar i posar en pràctica"}
+];
+const q=(p,opts,a,h,kind="choice",h2="")=>({p,opts,a,h,h2,kind});
+const reading=[
+{id:"compren",name:"COMPRENEM LA HISTÒRIA",desc:"Entendre què passa i per què",items:[
+q("Quina és la situació principal de la història?",["La Laia prepara una actuació amb el seu grup","La Laia busca una feina nova","La Laia va a comprar vestuari","La Laia prepara una excursió"],"La Laia prepara una actuació amb el seu grup","Pensa per què es reuneix cada setmana amb els companys."),
+q("Què és el que més il·lusiona la Laia?",["Cantar davant del públic","Marxar abans de l’assaig","Comprar una bossa nova","Preparar el sopar del grup"],"Cantar davant del públic","Torna al fragment on s’expliquen les seves emocions."),
+q("Quin ordre explica millor el que passa?",["Arriba al teatre, deixa la bossa, assaja i acaba la sessió","Assaja, arriba a casa i després deixa la bossa","Fa l’actuació i després comença l’assaig","Marxa de casa després que l’assaig s’acabi"],"Arriba al teatre, deixa la bossa, assaja i acaba la sessió","Busca les accions que fa quan arriba al teatre."),
+q("Quina frase resumeix millor el final?",["El grup acaba satisfet i espera l’actuació de dissabte","La funció ja s’ha acabat","La Laia decideix deixar el grup","El grup cancel·la l’actuació"],"El grup acaba satisfet i espera l’actuació de dissabte","El final explica què passa quan acaba l’assaig."),
+q("Per què la Laia repassa la lletra abans de començar?",["Per recordar bé les paraules de la cançó","Per canviar el vestuari","Perquè no coneix la directora","Per acabar abans i marxar"],"Per recordar bé les paraules de la cançó","Relaciona repassar la lletra amb preparar una cançó.") ]},
+{id:"paraules",name:"PARAULES I EXPRESSIONS",desc:"Entendre paraules i expressions en context",items:[
+q("En aquesta història, què vol dir “assaig”? ",["Una pràctica per preparar una actuació","Una actuació davant del públic","Una reunió per comprar entrades","Una festa després de l’actuació"],"Una pràctica per preparar una actuació","Pensa què fan els companys abans de dissabte."),
+q("On és més probable que trobem un vestidor?",["En un teatre o equipament esportiu","En una farmàcia","En una parada d’autobús","En una oficina de correus"],"En un teatre o equipament esportiu","És un espai on les persones es poden canviar."),
+q("Què vol dir “repassar la lletra” d’una cançó?",["Tornar a mirar o practicar les paraules que es canten","Canviar la roba per sortir a escena","Escoltar els aplaudiments","Escriure el nom del teatre"],"Tornar a mirar o practicar les paraules que es canten","La lletra són les paraules de la cançó."),
+q("Què pot sentir una persona que està nerviosa abans d’una actuació?",["Una mica de neguit o inquietud","Gana de comprar","Son profund","Ganes de rentar els plats"],"Una mica de neguit o inquietud","Relaciona-ho amb com se sent la Laia abans de cantar."),
+q("Què és el públic?",["Les persones que miren l’actuació","Les persones que preparen el vestuari","Les persones que venen entrades","Les persones que netegen el teatre"],"Les persones que miren l’actuació","És qui assisteix a veure una actuació.") ]},
+{id:"explora",name:"EXPLORA EL TEXT",desc:"Localitzar informació i fer connexions",items:[
+q("Quin dia és l’assaig?",["Dijous","Divendres","Dissabte","Dimecres"],"Dijous","Busca la frase que comença amb “Avui és…”."),
+q("A quina hora han de tenir preparat el vestuari?",["6:30 de la tarda","6:00 de la tarda","7:00 del vespre","5:30 de la tarda"],"6:30 de la tarda","La directora dona una hora concreta per al vestuari."),
+q("Per què la Laia surt de casa una mica abans?",["Per no arribar tard","Perquè l’actuació ja ha començat","Per comprar una cançó","Perquè ha quedat per dinar"],"Per no arribar tard","Busca la frase que explica per què surt abans."),
+q("L’actuació és el mateix dia que l’assaig?",["No, l’assaig és dijous i l’actuació dissabte","Sí, tots dos són dijous","Sí, tots dos són dissabte","No, l’assaig és dilluns"],"No, l’assaig és dijous i l’actuació dissabte","Compara els dies que apareixen al text."),
+q("La Laia coneix els companys del grup?",["Probablement sí, perquè es troben cada setmana","No, és la primera vegada que els veu","El text diu que no els coneix","Només coneix la directora"],"Probablement sí, perquè es troben cada setmana","Què ens indica la frase “cada setmana es troba amb els seus companys”?") ]},
+{id:"entrelinies",name:"LLEGIM ENTRE LÍNIES",desc:"Pensar, deduir i explicar",items:[
+{p:"Per què creus que la Laia pot estar una mica nerviosa?",kind:"free",h:"Pensa en què haurà de fer davant del públic."},
+{p:"Què ens fa pensar que la Laia forma part del grup des de fa temps?",kind:"free",h:"Fixa’t en la freqüència amb què es troba amb els companys."},
+{p:"Després de l’assaig de dijous, l’actuació ja s’ha fet?",kind:"choice",opts:["No, serà dissabte","Sí, ja s’ha acabat","Serà divendres","No se sap quin dia és"],a:"No, serà dissabte",h:"Compara el dia de l’assaig amb el dia de l’actuació."},
+{p:"Per què és útil que el vestuari estigui preparat abans de les 6:30?",kind:"free",h:"Pensa què necessita el grup abans de sortir a escena."}]},
+{id:"escolta",name:"ESCOLTA I APRÈN",desc:"Escoltar la història i retenir-ne informació",items:[
+q("Com es diu la protagonista?",["Laia","Laura","Maria","Anna"],"Laia","Escolta o llegeix el començament de la història."),
+q("Què practica el grup?",["Una cançó","Una coreografia de dansa","Una escena de cinema","Una recepta"],"Una cançó","Recorda què interpretaran dissabte."),
+q("Qui explica l’horari de l’actuació?",["La directora","Una companya","La taquillera","La mare de la Laia"],"La directora","Escolta el fragment on es parla de l’horari."),
+q("Com se sent la Laia?",["Contenta i una mica nerviosa","Enfadada i avorrida","Trista i cansada","Indiferent i adormida"],"Contenta i una mica nerviosa","Busca el fragment que descriu les seves emocions.")]}
+];
+
+const banks={
+escriure:[
+{name:"COMPLETA LA INFORMACIÓ",desc:"Completar dades breus i concretes",type:"text",items:[
+{p:"El grup de la Laia és de teatre…",a:["musical"],h:"És l’última paraula de la primera frase."},
+{p:"L’assaig és el dia…",a:["dijous"],h:"És el dia que apareix després de “Avui és”. "},
+{p:"La Laia deixa la bossa al…",a:["vestidor","vestuari"],h:"És l’espai on es canvien."},
+{p:"La Laia repassa la… de la cançó.",a:["lletra"],h:"Són les paraules que es canten."}]},
+{name:"ESCRIVIM UN MISSATGE",desc:"Redactar missatges útils",type:"free",items:[
+{p:"Escriu un missatge breu a la directora per confirmar que l’assaig és dijous a les 6:00 de la tarda.",h:"Inclou una salutació i confirma el dia i l’hora.",sample:"Hola! Confirmo que ens veiem dijous a les 6:00 de la tarda. Gràcies!"},
+{p:"Escriu un missatge a una companya per preguntar-li si demà hi ha assaig.",h:"Fes una salutació i formula una pregunta.",sample:"Hola! Demà tenim assaig? Gràcies!"},
+{p:"Escriu una nota breu per recordar que cal tenir preparat el vestuari abans de les 6:30 de la tarda.",h:"Comença amb “Recorda…”",sample:"Recorda tenir el vestuari preparat abans de les 6:30 de la tarda."}]},
+{name:"ORDENEM UNA FRASE",desc:"Construir frases arrossegant les paraules",type:"reorder",items:[
+{p:"Ordena les paraules per formar una frase.",words:["La","Laia","repassa","la","lletra."],answer:"La Laia repassa la lletra."},
+{p:"Construeix una frase sobre el lloc on deixa la bossa.",words:["La","Laia","deixa","la","bossa","al","vestidor."],answer:"La Laia deixa la bossa al vestidor."},
+{p:"Ordena la frase sobre el que fa la directora.",words:["La","directora","explica","l’horari","de","l’actuació."],answer:"La directora explica l’horari de l’actuació."},
+{p:"Construeix una frase sobre dissabte.",words:["Dissabte,","la","Laia","cantarà","una","cançó","davant","del","públic."],answer:"Dissabte, la Laia cantarà una cançó davant del públic."}]},
+{name:"EXPLICA-HO AMB LES TEVES PARAULES",desc:"Expressar idees i justificar-les",type:"free",items:[
+{p:"Explica per què creus que la Laia està una mica nerviosa.",h:"Pensa en què farà dissabte.",sample:"Perquè haurà de cantar davant del públic."},
+{p:"Explica què podria fer la Laia per sentir-se més tranquil·la abans de cantar.",h:"Pensa en respirar, practicar o parlar amb algú.",sample:"Pot respirar a poc a poc, practicar la cançó i parlar amb els companys."},
+{p:"Explica per què és important arribar a l’hora a l’assaig.",h:"Pensa en el grup i en el temps que tenen per preparar-se.",sample:"Perquè el grup pugui començar junt i aprofitar el temps."}]},
+{name:"FEM UNA LLISTA",desc:"Preparar llistes per organitzar una activitat",type:"free",items:[
+{p:"Escriu tres coses que podria necessitar la Laia per anar a l’assaig.",h:"Pensa en el que farà i en el que pot necessitar durant l’estona.",sample:"La lletra de la cançó, una ampolla d’aigua i la bossa."},
+{p:"Fes una llista de tres coses que cal revisar abans de sortir de casa.",h:"Pensa en objectes i informació que necessitarà.",sample:"La lletra de la cançó, la bossa i l’hora de l’assaig."}]}
+],
+nombres:[
+{name:"CALCULEM UN PRESSUPOST",desc:"Sumar preus i calcular el canvi",type:"text",items:[
+{p:"La Laia compra una llibreta de 12 € i un bolígraf de 8 €. Quant paga en total?",a:["20","20€","20 €","20 euros","vint euros","vint"],h:"Suma 12 + 8. Pots fer servir la calculadora."},
+{p:"Si paga amb un bitllet de 50 €, quants euros li tornen?",a:["30","30€","30 €","30 euros","trenta"],h:"Primer calcula el total i després fes 50 − 20."},
+{p:"La Laia compra una ampolla d’aigua de 2 € i una llibreta de 12 €. Quant paga?",a:["14","14€","14 €","14 euros","catorze"],h:"Suma el preu de l’aigua i el de la llibreta."},
+{p:"La Laia té 20 € i compra una llibreta de 12 €. Quants euros li queden?",a:["8","8€","8 €","8 euros","vuit"],h:"Resta el preu de la llibreta dels diners que té."}]},
+{name:"HORARIS I MOMENTS DEL DIA",desc:"Relacionar hores i ordenar moments",type:"choice",items:[
+q("Quina tasca passa primer el dia de l’actuació?",["Preparar el vestuari a les 6:30 de la tarda","Començar l’actuació a les 7:00 del vespre","Acabar l’actuació i marxar","Esperar el públic després de començar"],"Preparar el vestuari a les 6:30 de la tarda","Compara les hores i pensa quina tasca s’ha de fer abans."),
+q("L’assaig és dijous i l’actuació dissabte. Quin dia hi ha entremig?",["Divendres","Dimecres","Diumenge","Dilluns"],"Divendres","Pensa en l’ordre dels dies de la setmana."),
+q("La directora demana tenir el vestuari preparat abans de les 6:30. L’assaig comença a les 6:00. Quina tasca té una hora límit?",["Preparar el vestuari","Començar l’actuació","Esperar el públic","Marxar del teatre"],"Preparar el vestuari","Busca quina acció té una hora límit abans de l’actuació.") ]},
+{name:"QUANT TEMPS FALTA?",desc:"Calcular intervals de temps senzills",type:"text",items:[
+{p:"Són les 6:00 de la tarda i l’actuació comença a les 7:00 del vespre. Quant falta?",a:["1 hora","una hora","60 minuts","60"],h:"De les 6:00 a les 7:00 passa una hora."},
+{p:"Són les 5:30 de la tarda i l’assaig comença a les 6:00. Quant falta?",a:["30 minuts","mitja hora","30"],h:"Fixa’t en els minuts que falten per arribar a l’hora en punt."}]},
+{name:"ORGANITZEM EL CALENDARI",desc:"Situar activitats al llarg de la setmana",type:"choice",items:[
+q("Si avui és dijous i l’actuació és dissabte, quin dia serà demà?",["Divendres","Dimecres","Diumenge","Dilluns"],"Divendres","Pensa en l’ordre dels dies de la setmana."),
+q("Quants dies hi ha entre dijous i dissabte?",["Dos dies","Un dia","Tres dies","Quatre dies"],"Dos dies","Divendres és entremig."),
+q("Si avui és dimecres i l’assaig és dijous, quan serà el pròxim assaig?",["Demà","Avui","Dissabte","Diumenge"],"Demà","Dijous és el dia que ve després de dimecres.")]}
+],
+dia:[
+{name:"PREPAREM LA BOSSA",desc:"Pensar què cal portar a una activitat",type:"choice",items:[
+q("Què seria útil portar a l’assaig?",["La lletra de la cançó i una ampolla d’aigua","Una tovallola de platja i una paella","Un paraigua trencat i una manta","Una recepta i una paella"],"La lletra de la cançó i una ampolla d’aigua","Pensa què farà la Laia durant l’assaig."),
+q("Què convé comprovar abans de sortir cap al teatre?",["Que portem la bossa i la lletra de la cançó","Que hem agafat els estris de cuina","Que hem comprat entrades per a un altre dia","Que hem preparat el sopar"],"Que portem la bossa i la lletra de la cançó","Pensa què necessitarà durant l’assaig."),
+q("Si plou quan la Laia surt de casa, què pot fer?",["Agafar un paraigua o una jaqueta impermeable","Deixar la bossa al carrer","No anar mai més a l’assaig","Sortir sense protegir-se"],"Agafar un paraigua o una jaqueta impermeable","Pensa què la pot protegir de la pluja.") ]},
+{name:"RESOLEM UN IMPREVIST",desc:"Buscar alternatives davant d’un canvi",type:"free",items:[
+{p:"La Laia arriba al teatre i s’adona que s’ha deixat la lletra de la cançó a casa. Què podria fer?",h:"Pensa a qui pot demanar ajuda o on pot trobar la lletra.",sample:"Pot demanar a una companya si li pot deixar una còpia o mirar si la tenen al mòbil."},
+{p:"La Laia arriba tard perquè l’autobús no ha passat. Escriu què podria fer per avisar el grup.",h:"Pensa en una manera ràpida de comunicar què ha passat.",sample:"Pot enviar un missatge a la directora i explicar que arribarà tard."},
+{p:"La Laia no recorda a quina hora comença l’actuació. Explica dues maneres de comprovar-ho.",h:"Pensa en missatges o calendaris del grup.",sample:"Pot mirar el missatge de la directora o consultar l’horari del grup."}]},
+{name:"PRENEM UNA DECISIÓ",desc:"Valorar opcions en situacions quotidianes",type:"choice",items:[
+q("La Laia veu que són les 5:45 i l’assaig comença a les 6:00. Què és millor fer?",["Preparar-se per sortir i anar cap al teatre","Començar una pel·lícula llarga","Deixar-ho per demà","Esperar una hora"],"Preparar-se per sortir i anar cap al teatre","Quin temps queda abans de començar?"),
+q("La Laia té dues opcions: sortir ara amb temps o esperar fins cinc minuts abans. Quina és més adequada?",["Sortir ara amb temps","Esperar fins al darrer moment","No preparar-se","Sortir quan l’assaig ja hagi començat"],"Sortir ara amb temps","Quina opció redueix el risc d’arribar tard?"),
+q("La Laia està nerviosa. Quina decisió pot ajudar-la abans de cantar?",["Fer unes respiracions tranquil·les i repassar la cançó","Marxar sense avisar","Discutir amb els companys","Deixar de participar"],"Fer unes respiracions tranquil·les i repassar la cançó","Busca una acció que l’ajudi a preparar-se.") ]},
+{name:"ORDENEM LES TASQUES",desc:"Organitzar accions segons el moment",type:"choice",items:[
+q("Què convé fer abans de començar a cantar?",["Arribar, deixar la bossa i preparar-se","Marxar del teatre","Esperar que acabi l’actuació","Començar sense haver arribat"],"Arribar, deixar la bossa i preparar-se","Pensa en les accions prèvies a l’assaig."),
+q("Quina és una bona seqüència abans de l’actuació?",["Preparar el vestuari, repassar la cançó i sortir a escena","Sortir a escena, arribar al teatre i preparar el vestuari","Marxar, comprar una bossa i començar l’assaig","Acabar l’actuació i després preparar-se"],"Preparar el vestuari, repassar la cançó i sortir a escena","Ordena les tasques de preparació.") ]},
+{name:"CONSULTEM INFORMACIÓ",desc:"Identificar quina dada necessitem i on trobar-la",type:"choice",items:[
+q("Si vols saber a quina hora comença l’actuació, on has de mirar?",["En l’horari o en el missatge de la directora","En el preu de la bossa","En el menú del restaurant","En una recepta"],"En l’horari o en el missatge de la directora","Busca una font que parli de l’actuació."),
+q("On pots consultar si l’assaig s’ha canviat de dia?",["En un missatge de la directora o al calendari del grup","En una recepta de cuina","En el tiquet d’una compra","En el menú d’un restaurant"],"En un missatge de la directora o al calendari del grup","Busca una font que contingui informació del grup.") ]}
+],
+jugar:[
+{name:"QUÈ HA CANVIAT?",desc:"Detectar canvis entre dues informacions",type:"choice",items:[
+q("Abans l’assaig era a les 6:00. Ara la directora diu que serà a les 6:30. Què ha canviat?",["Comença mitja hora més tard","Comença mitja hora abans","No ha canviat","Ara és al matí"],"Comença mitja hora més tard","Compara les dues hores."),
+q("La directora canvia l’actuació de dissabte a diumenge. Què ha canviat?",["El dia de l’actuació","El nom de la protagonista","El lloc on viu la Laia","La cançó que practica"],"El dia de l’actuació","Compara el dia inicial i el nou dia."),
+q("Abans calia preparar el vestuari a les 6:30. Ara cal tenir-lo a punt a les 6:00. Què passa?",["Cal tenir-lo preparat mitja hora abans","Hi ha mitja hora més de temps","No hi ha cap canvi","Es prepara després de l’actuació"],"Cal tenir-lo preparat mitja hora abans","Compara les dues hores.") ]},
+{name:"TROBA LA INTRUSA",desc:"Classificar paraules i detectar elements que no encaixen",type:"choice",items:[
+q("Quina paraula no pertany al món del teatre?",["Farmàcia","Escenari","Vestidor","Director"],"Farmàcia","Tres paraules tenen relació amb un teatre."),
+q("Quina paraula no és una persona o un element d’un grup de teatre?",["Calculadora","Directora","Actor","Escenari"],"Calculadora","Les altres tres poden formar part d’un grup o d’un teatre."),
+q("Quina paraula no està relacionada amb la música?",["Forquilla","Cançó","Melodia","Ritme"],"Forquilla","Tres paraules es poden escoltar o cantar."),
+q("Quina paraula no té relació amb preparar una actuació?",["Rentadora","Vestuari","Assaig","Lletra"],"Rentadora","Les altres tres poden formar part de la preparació.") ]},
+{name:"MEMÒRIA I DETALLS",desc:"Recordar informació i relacionar-la",type:"choice",items:[
+q("Què deixa la Laia al vestidor?",["La seva bossa","La lletra de la cançó","Les entrades","El vestuari"],"La seva bossa","Recorda què fa quan arriba al teatre."),
+q("Quin dia interpretaran la cançó davant del públic?",["Dissabte","Dijous","Divendres","Diumenge"],"Dissabte","El text diferencia el dia de l’assaig i el de l’actuació."),
+q("Quina hora diu la directora per a l’actuació?",["7:00 del vespre","6:00 de la tarda","6:30 de la tarda","5:00 de la tarda"],"7:00 del vespre","Busca l’hora que correspon a l’actuació.") ]},
+{name:"QUÈ FARIES TU?",desc:"Expressar preferències i aplicar idees a altres contextos",type:"free",items:[
+{p:"Si participessis en una actuació, què t’agradaria fer: cantar, ballar o actuar? Explica per què.",h:"És una resposta personal. Pots triar l’opció que prefereixis.",sample:"Resposta personal raonada."},
+{p:"Imagina que prepares una sortida amb unes companyes. Quines dues coses voldries comprovar abans de sortir?",h:"Pensa en l’hora, el lloc, què cal portar o com arribar-hi.",sample:"Resposta personal raonada."}]}
+]
+};
+
+let state={view:"home",date:"",room:"",project:"assaig",section:"",activity:null,index:0,level:"En pràctica",attempts:0,hints:0,feedback:null,draft:"",optionSets:{},adminTab:"resum",returnView:""};
+try{
+ if(!localStorage.getItem("emeu_v6_records")&&localStorage.getItem("emeu_v5_records"))localStorage.setItem("emeu_v6_records",localStorage.getItem("emeu_v5_records"));
+ if(!localStorage.getItem("emeu_v6_session")&&localStorage.getItem("emeu_v5_session"))localStorage.setItem("emeu_v6_session",localStorage.getItem("emeu_v5_session"));
+ if(!localStorage.getItem("emeu_v6_level")&&localStorage.getItem("emeu_v5_level"))localStorage.setItem("emeu_v6_level",localStorage.getItem("emeu_v5_level"));
+ if(!localStorage.getItem("emeu_v6_evaluations")&&localStorage.getItem("emeu_v5_evaluations"))localStorage.setItem("emeu_v6_evaluations",localStorage.getItem("emeu_v5_evaluations"));
+}catch(e){}
+
+let records=[],enabledActivities=[],evaluations={};
+try{records=JSON.parse(localStorage.getItem("emeu_v6_records")||"[]");enabledActivities=JSON.parse(localStorage.getItem("emeu_v6_session")||"[]");state.level=localStorage.getItem("emeu_v6_level")||"En pràctica";evaluations=JSON.parse(localStorage.getItem("emeu_v6_evaluations")||"{}");}catch(e){}
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function persist(){try{localStorage.setItem("emeu_v6_records",JSON.stringify(records));localStorage.setItem("emeu_v6_session",JSON.stringify(enabledActivities));localStorage.setItem("emeu_v6_level",state.level);localStorage.setItem("emeu_v6_evaluations",JSON.stringify(evaluations));}catch(e){}}
+function home(){stopSpeech();state.view="home";render();}
+function render(){let app=$("app");if(!app)return;app.innerHTML=({home:homeHTML,room:roomHTML,story:storyHTML,activity:activityHTML,done:doneHTML,game:gameHTML,educator:educatorHTML})[state.view]();}
+function homeHTML(){return `<div class="hero"><div class="eyebrow">Benvinguda</div><h1>Hola! Què fem avui?</h1><p>Tria un espai i comença al teu ritme. Pots fer una activitat, descansar i continuar un altre dia.</p><div class="datebox"><label for="date"><b>Avui és:</b></label><input id="date" placeholder="Escriu la data amb les teves paraules" value="${esc(state.date)}" oninput="state.date=this.value"></div></div><div class="grid">${rooms.map(r=>`<button class="tile" onclick="openRoom('${r.id}')"><span class="symbol">${r.symbol}</span><h2>${r.name}</h2><p>${r.desc}</p></button>`).join("")}</div><p class="footer-note">Pots triar què vols fer i demanar ajuda sempre que la necessitis.</p>`;}
+function openRoom(id){stopSpeech();state.room=id==="reading"?"llegir":id;state.view="room";render();}
+function selectedBankActivities(roomId){let all=banks[roomId]||[];let entries=all.map((activity,index)=>({activity,index}));if(!enabledActivities.length)return entries;return entries.filter(x=>enabledActivities.includes(roomId+":"+x.index));}
+function roomHTML(){let room=rooms.find(x=>x.id===state.room);if(state.room==="jugar")return gameMenuHTML();if(state.room==="llegir")return `<div class="crumb">INICI / LLEGIR</div><div class="section-head"><h1>LLEGIR</h1><button class="secondary" onclick="home()">TORNA A L’INICI</button></div><div class="panel"><div class="eyebrow">PROJECTE 01</div><h2>UN ASSAIG MOLT ESPECIAL</h2><p class="muted">Una història sobre un grup de teatre musical, els assajos i la preparació d’una actuació.</p><div class="cards"><button class="activity-card" onclick="openStory()"><b>EL TEXT</b><span>Llegeix la història i, si vols, escolta-la.</span></button>${reading.map(s=>`<button class="activity-card" onclick="startActivity('reading','${s.id}')"><b>${s.name}</b><span>${s.desc}</span></button>`).join("")}</div></div>`;let acts=selectedBankActivities(state.room);return `<div class="crumb">INICI / ${room.name}</div><div class="section-head"><h1>${room.name}</h1><button class="secondary" onclick="home()">TORNA A L’INICI</button></div>${enabledActivities.length?`<p class="muted small">Mostrant les activitats seleccionades al Mode Educador. <button class="text-button" onclick="clearSessionSelection()">MOSTRA-HO TOT</button></p>`:""}<div class="cards">${acts.map(({activity:a,index:i})=>`<button class="activity-card" onclick="startActivity('${state.room}',${i})"><b>${a.name}</b><span>${a.desc}</span></button>`).join("")||"<p>No hi ha activitats seleccionades per a aquest espai.</p>"}</div>`;}
+const gameCatalog=[
+ {id:"memory",name:"MEMÒRIA DE TEATRE",desc:"Troba les parelles relacionades amb la història."},
+ {id:"sequence",name:"POSEM-HO EN ORDRE",desc:"Ordena les accions per preparar una actuació."},
+ {id:"classify",name:"A CADA LLOC EL SEU",desc:"Classifica elements segons on corresponen."},
+ {id:"daily",name:"QUÈ FARIES?",desc:"Resol situacions quotidianes triant una acció útil."}
+];
+let gameState={id:"",moves:0,opened:[],matched:[],sequence:[],placed:[],feedback:"",done:false};
+let classifyTarget="assaig",classifySelected=null;
+function gameMenuHTML(){
+ let extra=selectedBankActivities("jugar");
+ return `<div class="crumb">INICI / JUGAR I DESCOBRIR</div><div class="section-head"><h1>JUGAR I DESCOBRIR</h1><button class="secondary" onclick="home()">TORNA A L’INICI</button></div><div class="panel"><p class="muted">Tria un joc. Hi trobaràs reptes diferents per recordar, ordenar, relacionar i prendre decisions.</p><div class="cards">${gameCatalog.map(g=>`<button class="activity-card" onclick="startGame('${g.id}')"><b>${g.name}</b><span>${g.desc}</span></button>`).join("")}</div>${extra.length?`<h2>REPTES I ACTIVITATS</h2><p class="muted small">${enabledActivities.length?"Activitats seleccionades al Mode Educador.":"Altres propostes per pensar i posar en pràctica."}</p><div class="cards">${extra.map(({activity:a,index:i})=>`<button class="activity-card" onclick="startActivity('jugar',${i})"><b>${a.name}</b><span>${a.desc}</span></button>`).join("")}</div>`:""}${enabledActivities.length?`<p class="muted small">Mostrant les activitats seleccionades al Mode Educador. <button class="text-button" onclick="clearSessionSelection()">MOSTRA-HO TOT</button></p>`:""}</div>`;
+}
+function startGame(id){
+ gameState={id,moves:0,opened:[],matched:[],sequence:[],placed:[],placements:{},feedback:"",done:false};classifySelected=null;
+ if(id==="memory")gameState.deck=shuffle([{pair:"assaig",label:"ASSAIG"},{pair:"assaig",label:"PREPARAR"},{pair:"canço",label:"CANÇÓ"},{pair:"canço",label:"LLETRA"},{pair:"vestidor",label:"VESTIDOR"},{pair:"vestidor",label:"CANVIAR-SE"},{pair:"public",label:"PÚBLIC"},{pair:"public",label:"ESPECTADORS"}]);
+ if(id==="sequence")gameState.sequence=shuffle(["Repassar la lletra","Arribar al teatre","Preparar el vestuari","Sortir a escena"]);
+ if(id==="classify")gameState.deck=shuffle([{label:"Lletra de la cançó",cat:"assaig"},{label:"Ampolla d’aigua",cat:"assaig"},{label:"Pa i fruita",cat:"sortida"},{label:"Targeta de transport",cat:"sortida"},{label:"Guió de l’obra",cat:"assaig"},{label:"Jaqueta",cat:"sortida"}]);
+ if(id==="daily"){
+ gameState.promptIndex=0;
+ gameState.prompts=[
+  {p:"Has quedat amb una amiga, però no recordes l’hora. Què pots fer?",opts:["Consultar el missatge on vau quedar","Esperar sense fer res","Sortir a una hora qualsevol"],answer:"Consultar el missatge on vau quedar"},
+  {p:"Surts de casa i veus que plou. Què et pot ajudar?",opts:["Agafar un paraigua","Deixar la jaqueta a casa i mullar-te","Tornar a dormir"],answer:"Agafar un paraigua"},
+  {p:"No trobes una informació important. Què pots fer?",opts:["Demanar ajuda o consultar una font fiable","Inventar-te la resposta","Deixar de buscar-la sempre"],answer:"Demanar ajuda o consultar una font fiable"}
+ ].map(x=>({...x,opts:shuffle(x.opts)}));
+}
+ state.view="game";render();
+}
+function gameHTML(){
+ let g=gameCatalog.find(x=>x.id===gameState.id),content="";
+ if(gameState.id==="memory"){
+   content=`<p class="muted">Gira dues targetes i llegeix-les amb calma. Pensa si tenen alguna relació. Les parelles no són necessàriament paraules iguals.</p><div class="grid">${gameState.deck.map((c,i)=>`<button class="tile" style="min-height:110px;text-align:center;justify-content:center" onclick="flipMemory(${i})">${gameState.matched.includes(i)||gameState.opened.includes(i)?`<strong>${esc(c.label)}</strong>`:"<span class='symbol'>?</span><span>GIRA LA TARGETA</span>"}</button>`).join("")}</div>${gameState.opened.length===2?`<div class="feedback neutral">${gameState.deck[gameState.opened[0]].pair===gameState.deck[gameState.opened[1]].pair?"Molt bé! Has trobat una parella.":"Llegeix les dues targetes i pensa si tenen relació. Quan vulguis, pots tancar-les i provar-ne unes altres."}<div class="row"><button class="secondary" onclick="closeMemoryCards()">TANCA LES DUES TARGETES</button></div></div>`:""}<p class="small muted">Parelles trobades: ${gameState.matched.length/2} de 4 · Moviments: ${gameState.moves}</p>`;
+ }else if(gameState.id==="sequence"){
+   content=`<p class="muted">Toca les accions en l’ordre que et sembla més adequat. Si t’equivoques, pots tornar a començar.</p><div class="drop-label">EL TEU ORDRE</div><div class="sentence-zone">${gameState.placed.map((x,i)=>`<button class="word-chip" onclick="unplaceSequence(${i})">${i+1}. ${esc(x)}</button>`).join("")||"<span class='muted'>Encara no has triat cap acció.</span>"}</div><div class="drop-label">ACCIONS DISPONIBLES</div><div class="word-bank">${gameState.sequence.map((x,i)=>`<button class="word-chip" onclick="placeSequence(${i})">${esc(x)}</button>`).join("")||"<span class='muted'>Ja has triat totes les accions.</span>"}</div><button onclick="checkSequence()">COMPROVA L’ORDRE</button>`;
+ }else if(gameState.id==="classify"){
+   content=`<p class="muted">Arrossega cada element fins a la columna que li correspon. També pots tocar primer una targeta i després la columna.</p><div class="classify-board"><section class="classify-column" ondragover="event.preventDefault()" ondrop="dropClassify(event,'assaig')"><h2>PER A L’ASSAIG</h2>${gameState.deck.map((x,i)=>gameState.placements[i]==="assaig"?`<div class="placed-chip">${esc(x.label)}</div>`:"").join("")||"<p class='muted small'>Deixa aquí els elements de l’assaig.</p>"}<button class="secondary" onclick="placeSelectedClassify('assaig')">POSA AQUÍ</button></section><section class="classify-column" ondragover="event.preventDefault()" ondrop="dropClassify(event,'sortida')"><h2>PER A UNA SORTIDA</h2>${gameState.deck.map((x,i)=>gameState.placements[i]==="sortida"?`<div class="placed-chip">${esc(x.label)}</div>`:"").join("")||"<p class='muted small'>Deixa aquí els elements d’una sortida.</p>"}<button class="secondary" onclick="placeSelectedClassify('sortida')">POSA AQUÍ</button></section></div><h3>ELEMENTS PER CLASSIFICAR</h3><div class="word-bank">${gameState.deck.map((x,i)=>gameState.placements[i]?"":`<button class="word-chip ${classifySelected===i?"selected-chip":""}" draggable="true" ondragstart="dragClassify(event,${i})" onclick="selectClassifyItem(${i})">${esc(x.label)}</button>`).join("")||"<span class='muted'>Ja has classificat tots els elements.</span>"}</div><p class="small muted">Elements classificats: ${Object.keys(gameState.placements).length} de ${gameState.deck.length}</p>${gameState.feedback?`<div class="feedback neutral">${esc(gameState.feedback)}</div>`:""}`;
+ }else if(gameState.id==="daily"){
+   let p=gameState.prompts[Math.min(gameState.promptIndex,gameState.prompts.length-1)];
+   content=`<p class="muted">Llegeix la situació i tria una acció que et pugui ajudar.</p><div class="question">${p.p}</div><div class="options">${p.opts.map(o=>`<button onclick="answerDaily('${encodeURIComponent(o)}')">${esc(o)}</button>`).join("")}</div>${gameState.feedback?`<div class="feedback ${gameState.done?"good":"neutral"}">${esc(gameState.feedback)}</div>`:""}`;
+ }
+ return `<div class="crumb">JUGAR I DESCOBRIR / ${g.name}</div><div class="section-head"><h1>${g.name}</h1><button class="secondary" onclick="openRoom('jugar')">TORNA ALS JOCS</button></div><div class="panel">${content}${gameState.done?`<div class="feedback good"><b>ACTIVITAT ACABADA</b><p>Has completat aquest joc. Pots triar-ne un altre o tornar al menú.</p><div class="cards">${gameCatalog.filter(x=>x.id!==gameState.id).map(x=>`<button class="activity-card" onclick="startGame('${x.id}')"><b>${x.name}</b><span>${x.desc}</span></button>`).join("")}</div><button class="secondary" onclick="openRoom('jugar')">TORNA AL MENÚ DE JOCS</button><button class="secondary" onclick="home()">TORNA A L’INICI</button></div>`:""}</div>`;
+}
+function flipMemory(i){
+ if(gameState.done||gameState.matched.includes(i))return;
+ if(gameState.opened.length===2){gameState.opened=[];}
+ if(gameState.opened.includes(i))return;
+ gameState.opened.push(i);
+ if(gameState.opened.length===2){
+   gameState.moves++;let [a,b]=gameState.opened;
+   if(gameState.deck[a].pair===gameState.deck[b].pair){gameState.matched.push(a,b);gameState.opened=[];if(gameState.matched.length===gameState.deck.length)gameState.done=true;}
+ }
+ render();
+}
+function closeMemoryCards(){gameState.opened=[];render();}
+function placeSequence(i){if(gameState.done)return;gameState.placed.push(gameState.sequence.splice(i,1)[0]);render();}
+function unplaceSequence(i){gameState.sequence.push(gameState.placed.splice(i,1)[0]);render();}
+function checkSequence(){
+ let correct=["Arribar al teatre","Preparar el vestuari","Repassar la lletra","Sortir a escena"];
+ let ok=gameState.placed.length===4&&gameState.placed.every((x,i)=>x===correct[i]);
+ gameState.feedback=ok?"Molt bé! Has ordenat les accions de manera coherent.":"Revisa l’ordre. Pensa què cal fer primer i què es fa just abans de sortir a escena.";
+ if(ok)gameState.done=true;render();
+}
+function selectClassifyItem(i){if(gameState.placements[i])return;classifySelected=i;gameState.feedback="Ara arrossega l’element fins a una columna o toca el botó POSA AQUÍ.";render();}
+function dragClassify(event,i){event.dataTransfer.setData("text/plain",String(i));event.dataTransfer.effectAllowed="move";}
+function dropClassify(event,category){event.preventDefault();let i=Number(event.dataTransfer.getData("text/plain"));placeClassify(i,category);}
+function placeSelectedClassify(category){if(classifySelected===null){gameState.feedback="Primer tria o arrossega un element.";render();return;}placeClassify(classifySelected,category);}
+function placeClassify(i,category){if(!Number.isInteger(i)||i<0||i>=gameState.deck.length||gameState.placements[i])return;let item=gameState.deck[i];if(item.cat===category){gameState.placements[i]=category;classifySelected=null;gameState.feedback="Ben classificat: "+item.label+".";if(Object.keys(gameState.placements).length===gameState.deck.length)gameState.done=true;}else{classifySelected=i;gameState.feedback="Aquest element encaixa millor a l’altra columna. Pots tornar-ho a provar.";}render();}
+function answerDaily(encoded){
+ let answer=decodeURIComponent(encoded),p=gameState.prompts[gameState.promptIndex];
+ if(p&&answer===p.answer){gameState.feedback="És una bona decisió. Has triat una manera útil de resoldre la situació.";gameState.promptIndex++;if(gameState.promptIndex>=gameState.prompts.length)gameState.done=true;}
+ else gameState.feedback="Pensa quina opció et dona informació o t’ajuda a resoldre el problema.";
+ render();
+}
+function openStory(){stopSpeech();state.returnView="room";state.view="story";render();}
+function storyHTML(){return `<div class="crumb">LLEGIR / UN ASSAIG MOLT ESPECIAL / EL TEXT</div><div class="section-head"><h1>EL TEXT</h1><button class="secondary" onclick="openRoom('llegir')">TORNA ALS APARTATS</button></div><div class="panel"><div class="story">${esc(story)}</div><div class="story-actions"><button onclick="playStory()">▶ PLAY</button><button class="secondary" onclick="pauseStory()">Ⅱ PAUSE</button><button class="secondary" onclick="resumeStory()">▶ CONTINUA</button><button class="secondary" onclick="restartStory()">↻ TORNA A COMENÇAR</button></div><div id="audioStatus" class="audio-status" aria-live="polite">La lectura en veu alta només està disponible en aquest apartat.</div></div>`;}
+let utterance=null;
+function stopSpeech(){if("speechSynthesis"in window)window.speechSynthesis.cancel();utterance=null;}
+function playStory(){if(!("speechSynthesis"in window)||!("SpeechSynthesisUtterance"in window)){$("audioStatus").textContent="La lectura en veu alta no està disponible en aquest navegador.";return;}stopSpeech();let voices=speechSynthesis.getVoices();let ca=voices.find(v=>/^ca([_-]|$)/i.test(v.lang));let u=new SpeechSynthesisUtterance(story);u.lang=ca?ca.lang:"ca-ES";if(ca)u.voice=ca;u.rate=.88;u.onstart=()=>$("audioStatus").textContent=ca?"S’està llegint en català.":"No s’ha trobat una veu catalana. El navegador farà servir una veu disponible.";u.onend=()=>$("audioStatus").textContent="La lectura ha acabat. Pots tornar a començar quan vulguis.";u.onerror=()=>$("audioStatus").textContent="No s’ha pogut reproduir la lectura. Comprova les opcions de veu del navegador.";utterance=u;speechSynthesis.speak(u);}
+function pauseStory(){if("speechSynthesis"in window&&speechSynthesis.speaking){speechSynthesis.pause();$("audioStatus").textContent="Lectura en pausa. Prem CONTINUA per reprendre-la des d’aquest punt.";}else $("audioStatus").textContent="No hi ha cap lectura en marxa.";}
+function resumeStory(){if("speechSynthesis"in window&&speechSynthesis.paused){speechSynthesis.resume();$("audioStatus").textContent="La lectura continua.";}else $("audioStatus").textContent="No hi ha cap lectura en pausa.";}
+function restartStory(){playStory();}
+function getActivity(){if(!state.activity)return null;return state.activity.type==="reading"?reading.find(x=>x.id===state.activity.id):banks[state.activity.type][state.activity.id];}
+function current(){return getActivity().items[state.index];}
+function startActivity(type,id){stopSpeech();state.activity={type,id,name:type==="reading"?reading.find(x=>x.id===id).name:banks[type][id].name};state.index=0;state.attempts=0;state.hints=0;state.feedback=null;state.draft="";state.optionSets={};state.view="activity";render();}
+function norm(s){return String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/€/g,"").replace(/\beuros?\b/g,"").replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim();}
+function optionSet(item){let key=state.activity.type+":"+state.activity.id+":"+state.index;if(state.optionSets[key])return state.optionSets[key];let options=(item.opts||[]).slice();if(item.a&&!options.some(o=>norm(o)===norm(item.a)))options.push(item.a);options=shuffle(options);state.optionSets[key]=options;return options;}
+function hintText(item){return state.hints<=1?(item.h||"Torna a llegir la pregunta i pensa en la informació que et demana."):(item.h2||"Busca una paraula clau i relaciona-la amb una dada concreta.");}
+function isOpenItem(item){
+ if(item.kind==="free")return true;
+ if(item.kind==="reorder"||item.words||item.answer)return false;
+ if(item.a!==undefined&&item.a!==null)return false;
+ if(state.activity && state.activity.type==="escriure")return state.activity.name!=="COMPLETA LA INFORMACIÓ";
+ return !!item.sample;
+}
+function supportedOptions(item){
+ let key="support:"+state.activity.type+":"+state.activity.id+":"+state.index;
+ if(state.optionSets[key])return state.optionSets[key];
+ let all=optionSet(item),correct=all.find(o=>norm(o)===norm(item.a));
+ let distractor=all.find(o=>norm(o)!==norm(item.a));
+ let pair=shuffle([correct,distractor].filter(Boolean));
+ state.optionSets[key]=pair;return pair;
+}
+function activityHTML(){
+ let item=current(),act=getActivity(),supported=state.level==="Amb suport",challenge=state.level==="Repte autònom";
+ let choice=item.kind==="choice"||!!item.opts,open=isOpenItem(item),options=choice?(supported?supportedOptions(item):optionSet(item)):[];
+ let response="";
+ if(item.kind==="reorder"||item.words)response=reorderHTML(item);
+ else if(choice&&!challenge)response=`<div class="options">${options.map(o=>`<button onclick="checkChoice('${encodeURIComponent(o)}')">${esc(o)}</button>`).join("")}</div>`;
+ else response=`<div class="answerrow"><input id="answer" value="${esc(state.draft)}" placeholder="${open?"Escriu les teves idees":"Escriu la teva resposta"}" oninput="state.draft=this.value" onkeydown="if(event.key==='Enter'&&!${open})checkText()"><button onclick="checkText()">${open?"ACABA LA RESPOSTA":"COMPROVA"}</button></div>`;
+ let f=state.feedback?`<div class="feedback ${state.feedback.kind}"><b>${state.feedback.title}</b><div>${esc(state.feedback.msg)}</div></div>`:"";
+ let hint=state.hints?`<div class="hint"><b>PISTA ${state.hints}:</b> ${esc(hintText(item))}</div>`:"";
+ let readBtn=state.activity.type==="reading"?`<button class="secondary" onclick="viewStoryFromQuestion()">TORNA AL TEXT</button>`:"";
+ return `<div class="crumb">${state.activity.type==="reading"?"LLEGIR / UN ASSAIG MOLT ESPECIAL":rooms.find(r=>r.id===state.activity.type).name} / ${act.name}</div><div class="section-head"><h1>${act.name}</h1><span class="tag">${state.index+1} de ${act.items.length}</span></div><div class="panel"><div class="eyebrow">${open?"RESPOSTA OBERTA":item.kind==="reorder"?"CONSTRUEIX LA FRASE":choice&&!challenge?"TRIA UNA RESPOSTA":"ESCRIU LA RESPOSTA"}</div><div class="question">${esc(item.p)}</div><p class="level-note">${open?"No hi ha una única resposta correcta. Escriu el que penses i després ho podreu comentar plegats.":supported?"Tens dues opcions per començar. Pots demanar una pista.":challenge?"Repte autònom: intenta respondre sense opcions.":"Llegeix amb calma i respon al teu ritme."}</p>${response}${f}${hint}<div class="tools"><button class="secondary" onclick="showHint()">PISTA</button>${readBtn}</div></div><div class="controls"><button class="secondary" onclick="leaveActivity()">SORTIR DE L’ACTIVITAT</button><button id="next" onclick="nextQuestion()" ${state.feedback&&(state.feedback.kind==="good"||state.feedback.kind==="neutral")?"":"hidden"}>CONTINUA</button></div>`;
+}
+function viewStoryFromQuestion(){state.draft=$("answer")?$("answer").value:state.draft;state.view="story";state.returnView="activity";render();let b=document.querySelector(".section-head button");b.textContent="TORNA A LA PREGUNTA";b.onclick=returnToQuestion;}
+function returnToQuestion(){state.view="activity";render();}
+function leaveActivity(){state.view="room";state.activity=null;state.feedback=null;state.draft="";render();}
+function recordAttempt(ok,response,status="auto"){let item=current();records.push({date:new Date().toISOString(),room:state.activity.type,activity:state.activity.name,question:item.p,response,correct:ok,status,attempt:state.attempts,hints:state.hints,level:state.level,evaluation:""});persist();}
+function checkChoice(encoded){let val=decodeURIComponent(encoded),item=current();state.attempts++;if(norm(val)===norm(item.a)){state.feedback={kind:"good",title:"CORRECTE!",msg:"Has trobat una resposta adequada. Molt bé!"};recordAttempt(true,val);}else{let msg="Aquesta opció no sembla adequada. Torna a llegir la pregunta, fixa’t en les paraules clau i prova-ho de nou.";state.feedback={kind:"retry",title:"TORNA-HO A PROVAR",msg};recordAttempt(false,val);}render();}
+function checkText(){
+ let input=$("answer"),val=input?input.value.trim():"";
+ if(!val){state.feedback={kind:"retry",title:"ABANS D’ACABAR",msg:"Escriu una resposta abans de continuar."};render();return;}
+ state.draft=val;let item=current();state.attempts++;
+ if(isOpenItem(item)){
+   state.feedback={kind:"neutral",title:"JA HAS ACABAT LA TEVA RESPOSTA",msg:"La resposta queda disponible perquè la pugueu comentar i valorar conjuntament. No es corregeix automàticament."};
+   recordAttempt(null,val,"pendent de valorar");
+ }else{
+   let accepted=Array.isArray(item.a)?item.a:(item.a?[item.a]:[]);
+   let ok=accepted.some(a=>norm(a)===norm(val));
+   if(state.activity.type==="escriure"&&state.activity.name==="COMPLETA LA INFORMACIÓ"&&norm(val)==="vestuari"&&norm(item.a[0])==="vestidor")ok=true;
+   if(ok){state.feedback={kind:"good",title:"CORRECTE!",msg:"Has trobat una resposta adequada. Molt bé!"};recordAttempt(true,val);}
+   else{state.feedback={kind:"retry",title:"TORNA-HO A PROVAR",msg:"Encara no és aquesta resposta. Revisa la informació i torna-ho a provar."};recordAttempt(false,val);}
+ }
+ render();
+}
+function showHint(){state.hints=Math.min(2,state.hints+1);render();}
+function nextQuestion(){
+ let act=getActivity();state.index++;state.attempts=0;state.hints=0;state.feedback=null;state.draft="";
+ if(state.index>=act.items.length){state.completedName=act.name;state.completedRoom=state.activity.type;state.activity=null;state.index=0;state.view="done";render();return;}
+ render();
+}
+function doneHTML(){
+ let roomId=state.completedRoom,room=rooms.find(r=>r.id===roomId),cards="";
+ if(roomId==="reading")cards=reading.map(s=>`<button class="activity-card" onclick="startActivity('reading','${s.id}')"><b>${s.name}</b><span>${s.desc}</span></button>`).join("");
+ else if(banks[roomId])cards=banks[roomId].map((a,i)=>`<button class="activity-card" onclick="startActivity('${roomId}',${i})"><b>${a.name}</b><span>${a.desc}</span></button>`).join("");
+ return `<div class="panel" style="text-align:center;padding:clamp(28px,5vw,48px)"><div class="eyebrow">MOLT BONA FEINA</div><h1 style="font-size:clamp(1.8rem,4vw,2.5rem);margin:.35em 0">ACTIVITAT ACABADA</h1><p>Has acabat <b>${esc(state.completedName||"l’activitat")}</b>. Pots triar una altra proposta, tornar al menú o fer una pausa.</p><div class="row" style="justify-content:center;margin:22px 0"><button onclick="openRoom('${roomId}')">TORNA AL MENÚ DE ${roomId==="reading"?"LLEGIR":esc(room?room.name:"L’ESPAI")}</button><button class="secondary" onclick="home()">TORNA A L’INICI</button></div></div><div class="section-head"><h2>QUÈ ET VE DE GUST FER ARA?</h2></div><div class="cards">${cards}</div>`;
+}
+let reorder={pool:[],built:[],index:-1,drag:null};
+function reorderHTML(item){
+ let reorderKey=state.activity.type+":"+state.activity.id+":"+state.index;if(reorder.key!==reorderKey){reorder={pool:shuffle(item.words),built:[],index:state.index,key:reorderKey,drag:null};}
+ return `<p class="small muted">Arrossega les paraules fins a la frase. També pots tocar una paraula per afegir-la i tocar-la dins la frase per tornar-la a les paraules disponibles.</p><div class="drop-label">LA TEVA FRASE</div><div class="sentence-zone" id="sentenceZone" ondragover="allowDrop(event)" ondrop="dropWord(event,'built')">${reorder.built.map((w,i)=>`<button class="word-chip" draggable="true" ondragstart="dragWord(event,'built',${i})" onclick="returnWord(${i})">${esc(w)}</button>`).join("")||'<span class="muted">Col·loca aquí les paraules, en ordre.</span>'}</div><div class="drop-label">PARAULES DISPONIBLES</div><div class="word-bank" id="wordBank" ondragover="allowDrop(event)" ondrop="dropWord(event,'pool')">${reorder.pool.map((w,i)=>`<button class="word-chip" draggable="true" ondragstart="dragWord(event,'pool',${i})" onclick="useWord(${i})">${esc(w)}</button>`).join("")||'<span class="muted">Ja has utilitzat totes les paraules.</span>'}</div><div class="row"><button onclick="checkReorder()">COMPROVA</button></div>`;
+}
+function useWord(i){if(i<0||i>=reorder.pool.length)return;reorder.built.push(reorder.pool.splice(i,1)[0]);state.feedback=null;render();}
+function returnWord(i){if(i<0||i>=reorder.built.length)return;reorder.pool.push(reorder.built.splice(i,1)[0]);state.feedback=null;render();}
+function shuffle(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
+function allowDrop(e){e.preventDefault();}
+function dragWord(e,from,index){reorder.drag={from,index};e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",JSON.stringify(reorder.drag));}
+function dropWord(e,to){
+ e.preventDefault();let d=reorder.drag;try{d=JSON.parse(e.dataTransfer.getData("text/plain"))||d;}catch(_){}
+ if(!d)return;let source=d.from==="pool"?reorder.pool:reorder.built,target=to==="pool"?reorder.pool:reorder.built;
+ if(d.index<0||d.index>=source.length)return;
+ let [w]=source.splice(d.index,1);target.push(w);reorder.drag=null;state.feedback=null;render();
+}
+function checkReorder(){
+ let item=current();if(reorder.pool.length){state.feedback={kind:"retry",title:"ENCARA FALTEN PARAULES",msg:"Col·loca totes les paraules abans de comprovar la frase."};render();return;}
+ let ok=norm(reorder.built.join(" "))===norm(item.answer);state.attempts++;
+ if(ok){state.feedback={kind:"good",title:"CORRECTE!",msg:"Has construït la frase correctament."};recordAttempt(true,reorder.built.join(" "));}
+ else{state.feedback={kind:"retry",title:"TORNA-HO A PROVAR",msg:"Revisa l’ordre de les paraules. Pots tornar-les a les paraules disponibles i provar una altra vegada."};recordAttempt(false,reorder.built.join(" "));}
+ render();
+}
+function openEducator(){stopSpeech();state.view="educator";state.adminTab="resum";render();}
+function admin(tab){state.adminTab=tab;render();}
+function setLevel(v){state.level=v;persist();render();}
+function educatorHTML(){let tab=state.adminTab;let total=records.length,correct=records.filter(r=>r.correct===true).length,open=records.filter(r=>r.status==="pendent de valorar");let body="";if(tab==="resum")body=`<div class="panel"><div class="eyebrow">PROJECTE 01</div><h2>UN ASSAIG MOLT ESPECIAL</h2><p>Lectura vinculada a activitats de comprensió, vocabulari, escriptura, nombres, vida quotidiana i jocs.</p><div class="statgrid"><div class="stat"><strong>${reading.reduce((n,s)=>n+s.items.length,0)}</strong>Preguntes de lectura</div><div class="stat"><strong>${Object.values(banks).flat().length}</strong>Activitats complementàries</div><div class="stat"><strong>${total}</strong>Respostes registrades</div><div class="stat"><strong>${open.length}</strong>Respostes per valorar</div></div><h3>Nivell de treball</h3><select onchange="setLevel(this.value)"><option ${state.level==="Amb suport"?"selected":""}>Amb suport</option><option ${state.level==="En pràctica"?"selected":""}>En pràctica</option><option ${state.level==="Repte autònom"?"selected":""}>Repte autònom</option></select><p class="small muted">Amb suport: dues opcions. En pràctica: quatre opcions quan l’activitat és de tria. Repte autònom: resposta escrita. Les respostes obertes sempre es valoren manualment.</p><p class="footer-note">Aquest prototip desa dades només en aquest navegador. El Mode Educador no té autenticació segura i no s’hi han d’introduir dades personals identificatives.</p></div>`;
+if(tab==="banc")body=`<div class="panel"><h2>BANC D’ACTIVITATS</h2><h3>LLEGIR · UN ASSAIG MOLT ESPECIAL</h3>${reading.map(s=>`<h4>${s.name}</h4><ul class="admin-list">${s.items.map(i=>`<li>${esc(i.p)} <span class="muted">(${i.kind||"tria"})</span></li>`).join("")}</ul>`).join("")}${Object.entries(banks).map(([k,arr])=>`<h3>${rooms.find(r=>r.id===k).name}</h3>${arr.map(a=>`<h4>${a.name}</h4><p class="muted">${a.desc} · ${a.items.length} propostes</p>`).join("")}`).join("")}</div>`;
+if(tab==="respostes")body=`<div class="panel"><h2>RESPOSTES DE REFERÈNCIA</h2>${reading.map(s=>`<h3>${s.name}</h3><ul class="admin-list">${s.items.map(i=>`<li>${esc(i.p)}<br><b>${esc(i.a||"Resposta oberta: valorar el sentit")}</b></li>`).join("")}</ul>`).join("")}${Object.values(banks).flat().map(a=>`<h3>${a.name}</h3><ul class="admin-list">${a.items.map(i=>`<li>${esc(i.p)}<br><b>${esc(i.a?i.a.join(" / "):i.answer||i.sample||"Resposta oberta; valorar el sentit")}</b></li>`).join("")}</ul>`).join("")}</div>`;
+if(tab==="sessions")body=`<div class="panel"><h2>PREPARACIÓ DE SESSIONS</h2><p>Marca les activitats que vols treballar. Quan hi hagi una selecció, a l’espai de la participant es mostraran aquestes activitats. Si no en marques cap, es mostraran totes.</p><p><b>${enabledActivities.length}</b> activitats seleccionades.</p><div class="session-actions"><button class="secondary" onclick="clearSessionSelection()">ESBORRA LA SELECCIÓ</button></div>${Object.entries(banks).map(([k,arr])=>`<h3>${rooms.find(r=>r.id===k).name}</h3>${arr.map((a,i)=>{let id=k+":"+i;return `<label class="checkline"><input type="checkbox" ${enabledActivities.includes(id)?"checked":""} onchange="toggleSession('${id}',this.checked)"><span><b>${a.name}</b><br><span class="muted small">${a.desc}</span></span></label>`}).join("")}`).join("")}<p class="footer-note">La selecció és una planificació local; no es tracta d’una sessió assignada ni sincronitzada.</p></div>`;
+if(tab==="seguiment")body=`<div class="panel"><h2>SEGUIMENT I RESPOSTES OBERTES</h2>${open.length?open.map((r)=>{let idx=records.indexOf(r);return `<div class="review"><b>${esc(r.activity)}</b><p>${esc(r.question)}</p><p><b>Resposta:</b> ${esc(r.response)}</p><div class="reviewgrid"><select id="eval${idx}"><option value="">Tria valoració</option><option>Assolit</option><option>En procés</option><option>Necessita suport</option></select><input id="obs${idx}" placeholder="Observació opcional"><button onclick="saveEvaluation(${idx})">DESA</button></div></div>`}).join(""):"<p>No hi ha respostes obertes pendents de valorar.</p>"}<h3>Registre recent</h3>${records.length?`<ul class="admin-list">${records.slice(-30).reverse().map(r=>`<li><b>${esc(r.activity)}</b> · ${esc(r.question)}<br><span class="muted small">${r.correct===true?"Correcte":r.correct===false?"Cal revisar":r.evaluation||"Resposta oberta"} · Intent ${r.attempt} · Pistes ${r.hints}</span></li>`).join("")}</ul>`:"Encara no hi ha registres."}<p class="footer-note">Les dades només es guarden en aquest navegador. No són un historial segur ni sincronitzat.</p></div>`;
+if(tab==="preview")body=`<div class="panel"><h2>PREVISUALITZACIÓ</h2><p>Així comença l’espai de la participant.</p><button onclick="home()">OBRIR PANTALLA INICIAL</button></div>`;
+return `<div class="crumb">ESPAI DE GESTIÓ</div><div class="section-head"><h1>MODE EDUCADOR</h1><span class="tag">Registre local</span></div><div class="adminnav">${[["resum","RESUM"],["banc","BANC D’ACTIVITATS"],["respostes","RESPOSTES"],["sessions","SESSIONS"],["seguiment","SEGUIMENT"],["preview","PREVISUALITZACIÓ"]].map(([id,n])=>`<button class="${tab===id?"":"secondary"}" onclick="admin('${id}')">${n}</button>`).join("")}</div>${body}<button class="secondary" onclick="home()">TORNA A L’ESPAI DE LA PARTICIPANT</button>`;}
+function toggleSession(id,on){enabledActivities=on?[...new Set([...enabledActivities,id])]:enabledActivities.filter(x=>x!==id);persist();render();}
+function clearSessionSelection(){enabledActivities=[];persist();render();}
+function saveEvaluation(i){let s=$("eval"+i),o=$("obs"+i);if(!s||!s.value){alert("Tria una valoració abans de desar.");return;}records[i].evaluation=s.value;records[i].observation=o?o.value:"";records[i].status="valorada";persist();render();}
+render();
+</script>
+</body>
+</html>
